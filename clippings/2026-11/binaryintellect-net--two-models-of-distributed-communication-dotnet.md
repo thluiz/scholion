@@ -1,6 +1,6 @@
 ---
 url: "https://www.binaryintellect.net/articles/b91f622b-2fb3-42e0-96f5-d92836d5987c.aspx"
-captured_at: "2026-11-30T15:26:45+00:00"
+captured_at: "2026-11-30T15:29:33+00:00"
 title: "Two Models of Distributed Communication | Bipin Joshi .NET"
 domain: "binaryintellect-net"
 ---

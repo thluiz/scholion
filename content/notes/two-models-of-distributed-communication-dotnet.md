@@ -1,11 +1,9 @@
 ---
 title: "Two Models of Distributed Communication"
-date: '2026-11-30T15:26:45+00:00'
+date: '2026-11-30T15:29:33+00:00'
 category: webclip
-draft: true
-audit_verdict: "red"
-summary: 'Explains how .NET Remoting and ASMX web services embodied different models of distributed communication, how WCF tried to unify them, and why Remoting faded in modern .NET.'
-tags: ["dotnet", "distributed-systems", "web-services", "wcf"]
+summary: 'Explains how .NET Remoting and ASMX web services embodied two different distributed communication models and how WCF later tried to unify these approaches.'
+tags: ["dotnet", "distributed-systems", "remoting", "wcf"]
 has_commentary: false
 generated_by: "openai/gpt-5.1"
 sources:
@@ -17,68 +15,58 @@ sources:
     kind: repo
 ---
 
-In the early 2000s, .NET developers typically chose between web services and .NET Remoting based on deployment and interoperability needs. Web services (ASMX, SOAP, WSDL) suited internet-facing or cross-platform scenarios, while Remoting targeted intra-enterprise .NET-to-.NET communication where performance and control over channels and formatters mattered. Beneath this guidance was a deeper architectural split between treating distributed communication as remote object calls or as service operations exchanging messages through explicit contracts.
-
-Over time, .NET Remoting stayed in the framework but was not carried into modern .NET as a general-purpose solution. Windows Communication Foundation (WCF) emerged to unify several communication styles using the ABC model of address, binding, and contract, covering TCP, HTTP, queues, and more. WCF addressed real enterprise concerns but introduced significant conceptual and configuration complexity. Meanwhile, simpler HTTP APIs and lightweight contracts grew more popular, shifting the discussion from object vs service models to how much communication infrastructure applications should adopt.
+In early .NET distributed development, developers often chose between .NET Remoting for intra-enterprise, .NET-only scenarios and ASMX web services for cross-platform or cross-organization communication. Beneath this guidance sat a deeper contrast between distributed objects that try to resemble local method calls and services that emphasize message-based contracts. Over time, .NET Remoting stayed in the framework but lost its role in modern .NET, while WCF emerged to unify multiple communication styles, even as simpler HTTP-based APIs grew in appeal.
 
 ## Reading notes
 
-- Early .NET distributed design often hinged on where the application would run and how components needed to communicate.
-- Web services using ASMX, SOAP, and WSDL offered standardized contracts and message formats for crossing the internet, integrating with other platforms, and working across restrictive network boundaries.
-- .NET Remoting targeted scenarios inside an enterprise network, using TCP and a binary formatter for efficient communication between managed .NET applications sharing the same object model.
-- Official guidance suggested using web services across organizational or platform boundaries and Remoting for performant communication between .NET apps in controlled environments.
-- Behind this guidance was a fundamental choice between modeling distributed systems as remote objects or as services that exchange messages through defined contracts.
-
-- .NET Remoting enabled communication across application domains, processes, and machines using channels and formatters tied to the .NET object system.
-- The TCP channel relied on sockets for direct communication between compatible endpoints, while the HTTP channel leveraged HTTP but still faced potential restrictions from proxies and firewalls.
-- The binary formatter produced compact, .NET-specific serialized representations, whereas the SOAP formatter emitted XML-based SOAP messages without making Remoting equivalent to interoperable web services.
-- Remoting’s object-oriented invocation model and assumptions limited its general cross-platform interoperability even when SOAP formatting was used.
-- Channels and formatters could be combined to fit deployment needs, with TCP plus binary formatting favoring intranet scenarios that wanted to avoid HTTP and XML overhead.
-
-- The Remoting programming model aligned with .NET objects, exposing types either by reference or by value, each leading to very different client relationships.
-- Marshal-by-reference kept the object on the server and returned a transparent proxy to the client, which then invoked methods that Remoting routed to the server instance.
-- This pattern resembled local object-oriented calls in syntax but still involved network latency, failures, and other remote-specific conditions.
-- Marshal-by-value serialized a marked object and reconstructed it on the client, giving the client a copy whose state diverged from the server unless changes were explicitly sent back.
-- The customer-details example illustrates that updating the local copy does not alter the server object unless another operation transmits the change.
-- Marshal-by-value behaved as designed; problems arose when developers assumed that received objects would mirror local reference semantics.
-- The gap between local and remote semantics was central: local calls usually lack network latency and partial failures, whereas remote calls can be delayed, interrupted, or fail after work is done.
-- Remoting improved convenience for remote interaction but never removed the underlying boundary, and ignoring that seam led to unexpected behavior in real deployments.
-
-- ASMX web services embodied a different mindset, centering on HTTP and XML instead of configurable channels and formatters.
-- In ASMX, developers exposed operations via endpoints while the framework mapped method parameters and return values to SOAP messages, rather than choosing transports and formatters directly.
-- This model made interoperability easier as long as clients understood SOAP and the relevant data types, and HTTP traffic often fit existing enterprise network policies more easily than custom TCP endpoints.
-- ASMX did not aim to expose distributed objects with identity and lifecycle; it focused on exposing operations annotated with `[WebMethod]`.
-- Client code could still call generated proxies using method syntax, but the contract was defined by operations and data exchange, not by the expectation that a remote object acted like a local one.
-- Similar method-call syntax could thus hide two models: proxying a remote object versus sending a message to request a service operation.
-- The service-oriented approach emphasized explicit contracts and interoperable messages, giving a practical base for cross-organization and cross-technology communication.
-
-- Microsoft’s view that Remoting and ASMX each had valid use cases fit the variety of scenarios developers faced at the time.
-- Problems surfaced when systems evolved: a service initially internal to a network might later need to be consumed by external partners or exposed beyond corporate boundaries.
-- Choosing a communication mechanism based solely on the initial environment could later constrain the system when requirements expanded.
-- Switching mechanisms often required revisiting service interfaces, proxies, serialization, deployment, and error-handling behavior because Remoting and ASMX were not interchangeable implementations of a single model.
-- Architecturally, Remoting extended the distributed-object lineage of COM and DCOM, while ASMX emphasized service operations and message exchange, encouraging different ways of thinking about component boundaries.
-- This divergence reflected a broader industry phase in which no single programming model had yet dominated all distributed communication scenarios.
-- For a period, both technologies coexisted and developers had to reason not only about performance and configuration, but about the type of boundary and assumptions each model imposed on interacting systems.
-
-- .NET Remoting stayed in the .NET Framework for many years, with some enterprise systems continuing to rely on it as long as the required framework versions remained in use.
-- As the platform advanced, Remoting was not brought into modern .NET as a supported, general-purpose remoting option, pushing new development toward other mechanisms.
-- WCF’s NetTcpBinding covered some scenarios where Remoting had been popular, providing TCP-based communication inside a unified service model.
-- WCF also supported multiple transports and messaging patterns, aiming to avoid separate frameworks for each communication need.
-- Despite overlaps, WCF was not a seamless drop-in replacement; features like transparent remote references, specific activation patterns, or particular serialization behaviors could require significant redesign.
-- Other situations were better served by HTTP APIs, messaging infrastructures, or bespoke protocols, so Remoting’s disappearance was gradual rather than abrupt.
-- The key shift was that Remoting no longer represented the supported model for communication in modern .NET development.
-
-- WCF arrived promising to unify several connected-application approaches in a single programming model.
-- Developers already familiar with COM, DCOM, ASMX, and Remoting faced yet another conceptual stack to learn, and were understandably cautious about adopting it.
-- WCF introduced service contracts, operation contracts, endpoints, and configurable communication mechanisms into one framework, covering SOAP, TCP, named pipes, and message queuing with various bindings.
-- It incorporated features for security, reliable messaging, and transactions that addressed common enterprise integration needs.
-- The ABC triad—address, binding, contract—provided a way to separate where a service lives, how it communicates, and what it offers.
-- In principle, changing the binding could change transport and protocols without redesigning the service contract, as long as the new setup satisfied the same requirements.
-- This flexibility increased complexity: the breadth of transports, encodings, security modes, and reliability options gave WCF a steep learning curve.
-- Developers often had to invest considerable effort in understanding bindings, behaviors, endpoints, and configuration before moving on to business logic.
-- WCF tackled real enterprise problems and offered a powerful service-oriented architecture for its era, with its complexity partly reflecting the range of scenarios it addressed.
-- At the same time, simpler HTTP-based web APIs and lightweight contracts gained traction among teams that wanted to publish capabilities without embracing a large communication framework.
-- The discussion evolved beyond remote objects versus web services into a broader question about how much shared infrastructure distributed applications should adopt and which capabilities belonged in a common framework versus in application-level choices.
-
-- The article signals a continuation in Part 6, which will explore WCF’s protocols, the enterprise integration issues it handled, and the point at which its pursuit of completeness began to feel burdensome.
-- The closing remarks express a personal, reflective sign-off that contrasts the technical depth of the article with a quiet wish for clarity and stillness.
+- Early 2000s .NET developers picked communication tech based on deployment: crossing the internet or strict firewalls favored web services, while intra-LAN .NET-to-.NET scenarios often used .NET Remoting.
+- ASMX, SOAP, and WSDL gave a standardized way to expose operations, describe service contracts, and exchange messages that other platforms could understand.
+- .NET Remoting targeted communication between managed applications using channels and formatters, acting as a managed alternative to DCOM for cross-domain, cross-process, and cross-machine calls.
+- Microsoft’s guidance was to use web services across organizational and platform boundaries and Remoting for performant communication between .NET applications in controlled environments.
+- This practical guidance hid a more fundamental question: whether distributed communication should be modeled as remote objects invoking methods or as services exchanging messages through contracts.
+- In Remoting, channels determined how messages traveled: the TCP channel used sockets for direct .NET endpoint communication, while the HTTP channel relied on HTTP and fit better with HTTP-permitting infrastructure.
+- Neither TCP nor HTTP was universally suitable: TCP could work through firewalls with proper rules, and HTTP could still be blocked by proxies or network policies.
+- Formatters controlled message representation: the binary formatter targeted compact communication between .NET applications, while the SOAP formatter used SOAP/XML but did not turn Remoting into a standard web service.
+- Remoting’s SOAP formatter still followed an object-oriented invocation model with remoting-specific expectations, limiting general cross-platform interoperability.
+- Combining channels and formatters gave configuration flexibility; for intranet scenarios, TCP with binary formatting could avoid the overhead of HTTP and XML seen in many SOAP-based paths.
+- Remoting’s programming model aligned with .NET objects, letting developers expose remotable objects either by reference or by value, with each choice defining a different client relationship.
+- Marshal-by-reference kept the real object on the server and gave the client a transparent proxy that forwarded method calls back to the server-side instance.
+- This model resembled ordinary object-oriented code: proxies made remote objects appear local, but the network boundary and its consequences still applied.
+- Marshal-by-value serialized a serializable object and reconstructed it on the client, giving a local copy whose changes did not automatically propagate back to the server.
+- The customer-details example illustrates marshal-by-value: the client can modify a local copy’s address, but the server’s original object stays unchanged unless updates are explicitly sent.
+- Marshal-by-value behaved as designed; problems came when developers assumed objects crossing a boundary would behave like local references to a shared instance.
+- The difference between local and remote calls was crucial: local calls avoid network latency and mid-operation connection failure, while remote calls can be delayed, interrupted, or fail after server work.
+- Remoting improved convenience for remote interaction but did not erase the network seam; ignoring that seam often led to surprises in real deployments.
+- ASMX web services adopted different trade-offs, centering on HTTP and XML-based messaging rather than pluggable channels and formatters.
+- With ASMX, developers exposed operations at a web service endpoint and let the framework map method parameters and return values to SOAP messages.
+- ASMX’s approach often simplified deployment and interoperability, as long as clients on other platforms supported the relevant SOAP protocols and data types.
+- HTTP transport made ASMX friendlier to many enterprise networks than custom TCP endpoints, though HTTP still could be restricted by firewalls and proxies.
+- ASMX did not aim to expose distributed objects with identity and lifecycle matching local objects; instead it exposed operations.
+- The `[WebMethod]` attribute marked methods as web service operations, and the framework handled serialization and deserialization of messages.
+- Client proxies could still present method-call syntax, but the true contract lay in service operations and exchanged data, not in remote objects behaving like local ones.
+- Similar method syntax could hide two models: proxy-based interaction with a remote object, or sending a message requesting a service operation.
+- The service-oriented approach emphasized explicit contracts and interoperable messages, supporting communication across organizational and technological boundaries.
+- Problems arose when an internal Remoting-based service later needed to be consumed externally or by partners, turning the initial choice into a constraint.
+- Switching between Remoting and ASMX was possible but could involve altering service interfaces, client proxies, serialization, deployment, and error handling, since they were not interchangeable implementations of one contract.
+- Architecturally, Remoting extended the distributed-object lineage of COM/DCOM, while ASMX focused on service operations and message exchange, encouraging different ways of thinking about boundaries.
+- Coexistence of both technologies reflected a period before the industry converged on a common model for distributed communication.
+- For some time, .NET developers had both options available, and the real challenge was understanding what boundary the application needed and what assumptions the communication model imposed.
+- .NET Remoting stayed in the .NET Framework for years, supporting existing applications that depended on it in environments running compatible framework versions.
+- Modern .NET no longer treats Remoting as a supported general-purpose remoting solution, so new applications must use other cross-process and cross-machine communication mechanisms.
+- WCF (Windows Communication Foundation) emerged as an alternative that covered many Remoting scenarios, with features like NetTcpBinding for TCP communication within a unified service model.
+- WCF supported multiple transports and messaging styles through bindings and configurations, reducing the need for separate frameworks for each communication scenario.
+- Despite this, WCF was not a drop-in replacement for every Remoting app; code relying on transparent remote references, specific activation, or particular serialization often needed substantial redesign.
+- Some requirements formerly handled by Remoting are now better met by HTTP APIs, messaging systems, or custom protocols, depending on scenario.
+- Remoting’s legacy faded gradually: some systems migrated, some were rewritten, and others continued on .NET Framework, but it ceased to be part of the modern supported communication model.
+- WCF’s goal was to unify several connected-application approaches under one programming model, which could be daunting for developers already familiar with COM, DCOM, ASMX, and Remoting.
+- New frameworks like WCF brought promises of simplification but also new concepts, configuration styles, and migration costs that varied with existing codebases.
+- WCF introduced service contracts, operation contracts, endpoints, and configurable communication, covering SOAP services, TCP, named pipes, and message queuing under one umbrella.
+- It also addressed enterprise concerns such as security, reliable messaging, and transactions, packaging them into the same framework.
+- The ABC model (address, binding, contract) provided a way to separate where a service lived, how communication occurred, and what operations/data it exposed.
+- In principle, ABC meant a binding change could alter transport or protocol without redesigning the service contract, if the new binding still met the same requirements.
+- This unification came with complexity: supporting diverse transports, encodings, security modes, reliability options, and enterprise features created a substantial learning curve.
+- Developers often had to understand bindings, behaviors, endpoints, and configuration details before addressing domain-specific problems.
+- WCF responded to genuine enterprise needs and offered a powerful service-oriented architecture, with its complexity partly reflecting the breadth of problems it targeted.
+- At the same time, simpler ideas for distributed communication gained popularity, such as web APIs and lightweight HTTP-based services.
+- The discussion shifted from only remote objects versus web services to questions about how much built-in infrastructure a distributed app needed and which capabilities should remain optional.
+- The article closes by signaling a following part that will examine WCF’s protocols, the enterprise integration challenges it tackled, and how its pursuit of completeness began to feel burdensome.
