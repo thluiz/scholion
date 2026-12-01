@@ -2,8 +2,6 @@
 title: "Durable Task in the Real World: What Problems Does It Actually Solve?"
 date: '2026-11-30T15:30:33+00:00'
 category: webclip
-draft: true
-audit_verdict: "red"
 summary: 'Article walks through five real-world workflows to show where Durable Task helps with long-running coordination and recovery and where applications must still own external correctness.'
 tags: ["durable-task", "distributed-systems", "workflows", "dotnet"]
 has_commentary: false
@@ -25,7 +23,7 @@ Across all examples, Durable Task is presented as a way to express orchestration
 
 - The core question is not how Durable Task works internally but which real problems durable execution solves compared to plain C#, queues, databases, or background workers.
 - A motivating example is a background worker provisioning an Azure environment that dies mid-process, leaving Azure operations running while the worker’s local state and continuations are lost.
-- The article uses five scenarios—invoices, tenant provisioning, subscription payments, webhook-driven indexing, and an AI incident agent—to show when durable orchestration is helpful and what it does not handle.
+- The five scenarios are invoice approvals, Azure tenant provisioning, subscription payments, search indexing fed by out-of-order webhooks, and an AI agent investigating an incident; each one marks where durable orchestration helps and what stays with the application.
 - In all examples, Durable Task coordinates a subset of the workflow while the application remains authoritative for external decisions and side effects.
 
 - In the invoice-processing scenario, a service extracts and validates invoices and may require human review for a subset of items in a batch.
@@ -37,7 +35,7 @@ Across all examples, Durable Task is presented as a way to express orchestration
 - A `ResolveInvoiceReview` activity reads or finalizes the authoritative review ticket, including in the timeout case, so stored decisions override timing of hints.
 - Only a valid automatic assessment or committed approval may proceed to accounting; the accounting activity uses a stable posting key and immutable request fingerprint.
 - The integration with accounting must reconcile repeated posts using that identity, since durable history cannot guarantee exactly-once posting.
-- Durable Task simplifies expressing the end-to-end path—extraction, validation, waiting, and posting—while the application still owns authorization, persistence of decisions, and safe repetition of accounting submissions.
+- The gain in the invoice case is describing extraction, validation, the review wait, and posting in one place, with Durable Task remembering where the process stopped, instead of writing separate continuation handlers. Authorizing reviewers, persisting their decisions, and making accounting submissions safe to repeat stay with the application; if the existing handlers already do all of that cleanly, another runtime may be unnecessary.
 
 - For tenant provisioning, a `TenantCreated` event signals that the tenant record exists but not that its environment is ready.
 - The provisioning process includes network creation, PostgreSQL server and storage, container app deployment, DNS configuration, readiness checks, and tenant activation.
@@ -70,13 +68,13 @@ Across all examples, Durable Task is presented as a way to express orchestration
 - The billing ledger, not DTS, is the source of truth: it binds cycle IDs and payment keys to amounts and currencies and distinguishes states such as `Unknown`, `Pending`, `Declined`, `Paid`, and `NotCharged`.
 - A durable orchestration waits until a cycle’s due date, then invokes an activity that either initiates the first payment (when authorized and known not to be submitted) or reconciles existing payment state.
 - The recovery loop combines six-hour periodic checks, callbacks, and a fixed grace deadline, with logic to send one bounded reminder under specific conditions.
-- The orchestrator uses `WaitForExternalEvent` with a timeout to receive hints about billing events but treats them as wake-up signals, not authoritative decisions.
+- The orchestrator waits on `WaitForExternalEvent` with a timeout; a billing event that arrives there only wakes it up.
 - Each callback is expected to be authenticated, deduplicated, and persisted in a billing inbox or ledger before emitting a hint.
 - After each wait, the orchestrator calls an activity to read a payment snapshot from the ledger, treating that snapshot as the authoritative state.
 - A maximum of 16 snapshots bounds the loop; if the payment remains unresolved after grace or checks are exhausted, the outcome is `NeedsReconciliation` and must be handled by a durable recovery queue.
 - When a paid receipt is validated, an activity closes the current cycle and obtains the next cycle’s plan; the orchestrator then calls `ContinueAsNew` with new input and discards buffered hints, relying on persisted facts in the ledger.
 - Cancelled subscriptions stop future collection when recorded but do not retroactively remove a charge that has already been accepted.
-- Durable Task makes the recovery policy readable as one flow—due date, callbacks, reminders, grace boundary, and cycle transition—while leaving all final payment decisions and safeguards in the billing system.
+- The payment recovery policy reads as one flow: due date, callbacks, reminders, grace boundary, and the move to the next cycle. The billing ledger still decides whether a payment happened, and the workflow cannot guess, charge again, or replace the existing safeguards; where a single scheduled job already handles recovery without much ceremony, the author would keep the job.
 
 - The webhook scenario covers a breaking-news publisher where a CMS emits webhooks on article publication, and a separate service updates a search index.
 - Articles have strictly increasing revision numbers per generation; problems arise when webhooks arrive out of order, are duplicated, or indexing operations finish in a different order from when they started.
@@ -112,14 +110,14 @@ Across all examples, Durable Task is presented as a way to express orchestration
 - The approval endpoint is responsible for atomically committing a single terminal decision for the specific proposal ID and fingerprint before emitting hints.
 - `GenerateAndSaveProposal` must use a stable identity so that, when its activity acknowledgement is lost, it can reconcile a previously saved proposal instead of generating a new one.
 - Likewise, `ExecuteApprovedRemediation` must rely on stable execution keys and operation journals so that redeliveries reconcile prior execution rather than repeating potentially dangerous actions.
-- The article walks through distinct failure points—after telemetry collection, after model generation, during approval waiting, and after remediation but before completion recording—and outlines the expected safe behavior under each.
+- Four points where the worker can disappear each get a safe recovery. After telemetry collection is recorded, replay reuses the recorded results. After model generation but before its result is recorded, the stable generation identity retrieves or reconciles the saved proposal, so a new plan never silently replaces one already presented. While waiting for the engineer, the durable wait resumes with the same deadline. After a successful remediation whose completion was not yet recorded, redelivery reconciles the execution key and external receipt instead of acting a second time.
 - The invariant across failures is that only the specifically authorized proposal is executed and that uncertain side effects are reconciled before continuing work.
 
 - The author emphasizes that, in this AI scenario, durability is applied around the agent workflow: Durable Task coordinates evidence collection, proposal approval, action execution, and verification, but does not make the model deterministic or internal agent state fully durable.
 - This motivation leads to a mention of Durable Agents and Durable Workflows built as extensions to Microsoft Agent Framework, intended to bake durability into agent and workflow programming models directly.
 - The article notes that these extensions are available in the Microsoft Agent Framework Durable Extension repository and that a separate article will explore how durability inside agents changes the design.
 
-- In closing, the article reiterates that Durable Task remembers completed steps, ongoing waits, and continuation points, but cannot answer domain questions such as whether a payment occurred, whether a cloud operation is still running, or whether a proposed AI action is still safe.
-- The author would choose Durable Task once the code for tracking progress and resuming business processes grows into a standalone system, rather than for simple asynchronous methods that do not have complex coordination needs.
+- Durable Task remembers what completed, what is still awaited, and where execution continues. Whether a payment really happened, whether an Azure operation is still running, or whether an AI-generated action is still safe to run are questions the application has to answer.
+- The criterion for adopting it is the point where the code for remembering and resuming a business process starts becoming a system of its own, rather than the presence of a few `await` calls. The same test shows up case by case: clean existing continuation handlers in the invoice flow, or one scheduled job that already runs payment recovery, make the extra runtime unnecessary.
 - References are provided for Durable Task documentation and SDKs, Durable Task Scheduler, Durable Agents with Microsoft Agent Framework, the Agent Framework Durable Extension, and a durable-task recovery lab that compares queue/database coordination with DTS-based recovery for tenant onboarding.
 - As a next step for readers, the article suggests describing one long-running workflow’s authoritative state, stable retry identities, and uncertain external side effects before deciding whether to adopt a durable runtime.
