@@ -3,7 +3,7 @@ title: "Oliveira Jr"
 date: '2026-12-12T05:11:47-03:00'
 category: comic
 summary: "Tira em quatro quadros, da série As piores pessoas do mundo, sobre Oliveira Jr., que aprova todos os esboços e, quando chega o desenho finalizado, pede para trocar o gato por um pato."
-tags: ["humor", "linha-do-trem", "salimena"]
+tags: ["humor", "linha-do-trem", "salimena", "as-piores-pessoas-do-mundo"]
 has_commentary: false
 sources:
   - title: "Oliveira Jr"
