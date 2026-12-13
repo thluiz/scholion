@@ -2,7 +2,7 @@
 title: "Tudo deve ser feito tão simples quanto possível, mas não mais simples que isso."
 date: '2026-11-15T13:10:27+00:00'
 category: quote
-summary: 'Citação de Albert Einstein reunida por Eduardo Giannetti em O livro das citações (Companhia das Letras, 2008).'
+summary: 'Citação atribuída a Albert Einstein, reunida por Eduardo Giannetti em O livro das citações (Companhia das Letras, 2008).'
 tags: ["albert-einstein", "eduardo-giannetti", "o-livro-das-citacoes", "autor-nao-confirmado"]
 has_commentary: false
 sources:
@@ -13,4 +13,4 @@ sources:
     kind: book
 ---
 
-Passagem de Albert Einstein reunida por Eduardo Giannetti em O livro das citações.
+Passagem atribuída a Albert Einstein, reunida por Eduardo Giannetti em O livro das citações.
