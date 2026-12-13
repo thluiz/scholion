@@ -50,5 +50,9 @@
   "julius robert mayer": {"name": "Julius Robert Mayer", "tag": "julius-robert-mayer"},
   "ernst cassirer": {"name": "Ernst Cassirer", "tag": "ernst-cassirer"},
   "h. b. adkins": {"name": "Homer Burton Adkins", "tag": "homer-burton-adkins"},
-  "ernest rutherford": {"name": "Ernest Rutherford", "tag": "ernest-rutherford"}
+  "ernest rutherford": {"name": "Ernest Rutherford", "tag": "ernest-rutherford"},
+  "epiteto": {"name": "Epicteto", "tag": "epicteto"},
+  "la rochefoucauld": {"name": "François de La Rochefoucauld", "tag": "francois-de-la-rochefoucauld"},
+  "teofrasto": {"name": "Teofrasto", "tag": "teofrasto"},
+  "madame de staël": {"name": "Madame de Staël", "tag": "madame-de-stael"}
 }
