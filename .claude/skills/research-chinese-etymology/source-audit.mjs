@@ -1,15 +1,16 @@
 // Usage: node source-audit.mjs <hex> [hex...] [--model NAME] [--concurrency N]
 // Audita notas de etimologia CONTRA o dump das fontes (.crawl/clean-<hex>.md):
 // fabricação, atribuição errada, glosa interpretativa, tradução distorcida,
-// PT-EU. Chama a vox-intelligence (/v1/chat/completions; default gpt-5.4 —
-// escolha do autor, sucessor do gpt-5.2 validado no ghost-audit para
-// source-or-silence). Grava .crawl/audit-note-<hex>.json e imprime um resumo.
+// PT-EU. Chama a vox-intelligence (/v1/chat/completions; modelo default = 1º
+// do caso C9 na tabela de roteamento do Toscanini, ver routing.mjs).
+// Grava .crawl/audit-note-<hex>.json e imprime um resumo.
 // Read-only sobre as notas: NÃO edita, NÃO comita.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
+import { etymologyModel } from './routing.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (flag, def = null) => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : def; };
-const MODEL = opt('--model', 'openrouter/openai/gpt-5.4');
+const MODEL = await etymologyModel(opt('--model'));
 const CONCURRENCY = +opt('--concurrency', '3');
 const hexes = argv.filter(a => /^[0-9a-f]{4,5}$/i.test(a)).map(h => h.toLowerCase());
 if (!hexes.length) { console.error('Usage: node source-audit.mjs <hex> [hex...] [--model NAME] [--concurrency N]'); process.exit(2); }

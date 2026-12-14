@@ -82,7 +82,7 @@ Nota de etimologia é referência objetiva: sem bullets interpretando o ideogram
 ## Interativo vs. batch
 
 - **Interativo (esta skill)**: caracteres de nomes kung fu, do *Hai Tong* ou avulsos; 1 a poucos caracteres; preview por nota; composição no contexto.
-- **Batch (`run-radicals.mjs`)**: só para a worklist dos radicais Kangxi (índice `os-214-radicais-kangxi.md`); geração via vox-intelligence com `gpt-5.4`, commit por nota e push por dentro do script. Depois do batch: `source-audit.mjs` como triagem e `lint-notes.mjs`. Nunca `claude -p` nem deepseek (memória `feedback_modelos_etimologia`). Detalhes em `references/scripts.md`.
+- **Batch (`run-radicals.mjs`)**: só para a worklist dos radicais Kangxi (índice `os-214-radicais-kangxi.md`); geração via vox-intelligence com o modelo do caso C9 da tabela de roteamento do Toscanini, commit por nota e push por dentro do script. Depois do batch: `source-audit.mjs` como triagem e `lint-notes.mjs`. Nunca `claude -p` nem deepseek (memória `feedback_modelos_etimologia`). Detalhes em `references/scripts.md`.
 
 ## Notas
 

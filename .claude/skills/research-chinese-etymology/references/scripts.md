@@ -2,7 +2,7 @@
 
 Todos em `E:/scholion/.claude/skills/research-chinese-etymology/`. **cwd obrigatório: `E:/scholion`** — os scripts usam caminhos relativos (`content/notes/`, `.crawl/`). `.crawl/` é ignorado pelo git; criar com `mkdir -p .crawl` na primeira vez.
 
-Dependências: Node (sem pacotes) para os determinísticos; Playwright global (`npm install -g playwright`, browsers em `C:\Users\conta\AppData\Local\ms-playwright\`) para os que abrem navegador; vox-intelligence (`http://localhost:8080/api/vox-intelligence`, override por `VOX_INTELLIGENCE_URL`) para os que chamam LLM. Modelo para gerar/auditar: `openrouter/openai/gpt-5.4` (memória `feedback_modelos_etimologia`; deepseek e `claude -p` rejeitados).
+Dependências: Node (sem pacotes) para os determinísticos; Playwright global (`npm install -g playwright`, browsers em `C:\Users\conta\AppData\Local\ms-playwright\`) para os que abrem navegador; vox-intelligence (`http://localhost:8080/api/vox-intelligence`, override por `VOX_INTELLIGENCE_URL`) para os que chamam LLM. Modelo para gerar/auditar: o do caso C9 (`scholion/etymology-note`) na tabela de roteamento do Toscanini, que segue o perfil ativo (Opus 5.5 no `anthropic`, gpt-5.4 no `third-party`). O preset resolve sozinho; `source-audit`, `style-audit` e `glossary-entry` leem a tabela via `routing.mjs` (gpt-5.4 se o Toscanini estiver fora; `--model` sempre vence). Deepseek e `claude -p` rejeitados (memória `feedback_modelos_etimologia`).
 
 ## Pipeline principal (um caractere)
 

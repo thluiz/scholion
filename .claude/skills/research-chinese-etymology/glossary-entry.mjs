@@ -3,11 +3,12 @@
 // para um radical primitivo de traço, a partir de .crawl/clean-<hex>.md.
 // Grava .crawl/gloss/entry-<num>-<hex>.md. Mesmas regras de fonte das notas.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { etymologyModel } from './routing.mjs';
 
 const [char, numArg, hexArg, model] = process.argv.slice(2);
 if (!char || !numArg || !hexArg) { console.error('Usage: node glossary-entry.mjs <char> <radicalNum> <hex> [model]'); process.exit(2); }
 const hex = hexArg.toLowerCase();
-const MODEL = model || 'openrouter/openai/gpt-5.4';
+const MODEL = await etymologyModel(model);
 const VOX_URL = process.env.VOX_INTELLIGENCE_URL || 'http://localhost:8080/api/vox-intelligence';
 
 const dumpFile = existsSync(`.crawl/clean-${hex}.md`) ? `.crawl/clean-${hex}.md`

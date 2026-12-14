@@ -4,10 +4,11 @@
 // concordância, CJK colado em prosa. NÃO audita conteúdo/fontes (isso é o
 // source-audit) e NÃO edita nada — grava relatório em .crawl/style/.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'fs';
+import { etymologyModel } from './routing.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (flag, def = null) => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : def; };
-const MODEL = opt('--model', 'openrouter/openai/gpt-5.4');
+const MODEL = await etymologyModel(opt('--model'));
 const CONCURRENCY = +opt('--concurrency', '4');
 const LIMIT = opt('--limit') ? +opt('--limit') : Infinity;
 const VOX_URL = process.env.VOX_INTELLIGENCE_URL || 'http://localhost:8080/api/vox-intelligence';
