@@ -32,4 +32,4 @@ The author says many ideas that used to seem risky are working better now becaus
 - [Disappearing middle software work](/notes/disappearing-middle-software-work/)
 - [Goodbye to the hard parts that never mattered](/notes/goodbye-to-the-hard-parts-that-never-mattered/)
 - [The compiler was supposed to end programming too](/notes/the-compiler-was-supposed-to-end-programming-too/)
-- [Chasing the Karpathy peak and falling off the slop cliff](/notes/chasing-the-karpathy-peak-and-falling-off-slop-cliff/)
+- [Chasing the Karpathy peak and falling off the slop cliff](/notes/chasing-the-karpathy-peak-slop-cliff/)

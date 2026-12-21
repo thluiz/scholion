@@ -4,6 +4,7 @@ date: '2026-12-21T14:38:29+00:00'
 category: webclip
 summary: 'Thomas Jiralerspong adapts xkcd''s Ballmer Peak to AI use: perceived productivity keeps rising after actual productivity falls off "Slop Cliff", and he compares this to addiction and lists recovery habits.'
 tags: ["ai-productivity", "ai-overuse", "llm-assisted-research", "addiction"]
+aliases: ["/notes/chasing-the-karpathy-peak-and-falling-off-slop-cliff/"]
 has_commentary: false
 generated_by: "anthropic/claude-sonnet-5.5"
 sources:
@@ -12,6 +13,12 @@ sources:
     kind: article
   - title: "Raw clipping (archived copy)"
     url: "https://github.com/thluiz/scholion/blob/main/clippings/2026-12/blog-thomas-jiralerspong-com--chasing-the-karpathy-peak-slop-cliff.md"
+    kind: repo
+  - title: "Chasing the Karpathy Peak (and Falling Off Slop Cliff) (Substack)"
+    url: "https://thomasjiralerspong.substack.com/p/chasing-the-karpathy-peak"
+    kind: article
+  - title: "Raw clipping (archived copy, Substack, with images)"
+    url: "https://github.com/thluiz/scholion/blob/main/clippings/2026-10/thomasjiralerspong-substack-com--chasing-the-karpathy-peak-and-falling-off-slop-cliff.md"
     kind: repo
 ---
 
