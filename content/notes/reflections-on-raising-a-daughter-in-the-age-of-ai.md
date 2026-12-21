@@ -1,11 +1,9 @@
 ---
 title: "My reflections on raising a daughter in the age of AI"
-date: '2026-12-21T18:15:53+00:00'
+date: '2026-12-21T19:12:43+00:00'
 category: webclip
-draft: true
-audit_verdict: "red"
-summary: 'A developer-parent asks what his daughter should still learn to do herself when AI can answer for her, and proposes checking claims, staged AI use, books and modeling doubt as starting points.'
-tags: ["parenting", "ai-and-education", "critical-thinking", "learning"]
+summary: 'A developer-parent asks what his daughter should still do for herself when AI can answer. He proposes checking claims, staged access, process talks, books, offline time and modeling doubt.'
+tags: ["parenting", "ai-and-children", "critical-thinking", "learning"]
 has_commentary: false
 generated_by: "anthropic/claude-sonnet-5.5"
 sources:
@@ -17,24 +15,34 @@ sources:
     kind: repo
 ---
 
-The author, a developer who uses AI himself, asks what he wants his daughter to learn to do on her own when a machine can produce answers. He separates a completed assignment from an acquired skill: for a working developer, saving effort can be useful, but for a child learning to write or solve problems, part of the effort is the point. He frames his ideas as starting points to adjust over time, not as rules.
+The author is a developer who uses AI and is raising a daughter. He asks what he wants her to learn to do on her own when a machine can produce an answer. His starting point is that for a child learning to write or solve problems, part of the effort is the very activity that matters, so a finished assignment and an acquired skill are different things. He treats the question as open and expects his answers to change as she grows.
 
-He draws on a 2025 study, UNESCO guidance, a lateral-reading school study and several Reddit parent accounts. He treats the Reddit stories as personal accounts of what families try, with no way to judge how well they work or how typical they are. His main practices are checking confident answers, discussing the process, keeping room for books and offline activities, and showing his own habits of verification and admitting uncertainty.
+He draws on research and on parents' accounts from Reddit threads, noting that the studies are limited in scope and that the Reddit stories are personal accounts whose effectiveness and typicality he cannot verify. He proposes practices for checking claims, for introducing AI gradually, for protecting offline experiences, and for setting his own example.
 
 ## Reading notes
 
-- A 2025 study by Bastani and colleagues, run in a Turkish high school math class in 2023, found that students using a basic GPT-4 assistant did better during assisted practice but worse than the control group once it was removed. A version with safeguards such as hints and teacher-provided information did not show the same statistically significant decline. The author notes the study is short-term and specific, and uses it to ask what happens after the assistant is closed.
-- He would judge use by whether his daughter can explain the idea in her own words, try a similar problem, and say which decisions were hers, more than by the quality of the finished work.
-- Watching a parent demonstrate a tool, exploring it together and having independent access are different experiences. UNESCO's 2023 guidance sets thirteen as the minimum age for independent use of generative AI, which he treats as a policy recommendation alongside each service's rules, not as proof of readiness.
-- Readiness also involves knowing what she wants to do, knowing that answers can be wrong, knowing when to ask a person, and understanding what information she shares, including about other people.
-- To make "think critically" concrete, he proposes a sequence: pick a specific claim, find where it came from, open the source to see whether it supports the claim, and look for independent confirmation when it matters. Asking another chatbot may help find a source, but two agreeing answers would not settle it for him.
-- A parent in r/Parenting examined chatbot answers about a film the child already knew well, where actors were mixed up and character details were wrong. Familiar subjects give a child something concrete to check, and the harder step is checking an unfamiliar subject.
-- A school study on lateral reading found that teaching students to leave an unfamiliar site and investigate it elsewhere improved their judgment of digital content. It concerned online information in general, not chatbots specifically.
-- He wants to apply the same checking to answers he finds reassuring or agrees with, since investigating only what he dislikes would teach his daughter to defend a position.
-- An r/daddit parent described a child using AI more at school, after which the family reviewed questions and answers together and discussed factual errors and creative uses. The author takes from it the value of talking through the process: what she was trying to do, which suggestion helped, what she changed, and what she would do differently.
-- For tasks meant to teach a skill, he would like to try a first attempt, then some help, then another attempt with the assistant closed. He also wants to notice when help opens a door, such as simpler explanations, vocabulary support or a timely hint.
-- For creative work, he wants room for her own plots, uncertain sentences and surprising endings, with AI helping develop an idea while her decisions stay visible.
-- Books matter because a summary tells what happens while reading gives time with language, characters and one's own reactions, including disagreeing with an author, rereading and abandoning a book.
-- Some r/daddit parents prioritize hiking, gardening, fishing and other screen-free activities. The author takes this as a reminder to leave room for experiences with their own pace, such as planting a seed and waiting or making up a story on a walk.
-- Modeling is the most uncomfortable part: his daughter needs to see him check claims, say "I don't know" and change his mind when evidence changes. He cites an r/daddit comment about a child challenging a parent's reliance on an AI search summary and asking for a more authoritative source.
-- The question he plans to keep asking is what she understands, chooses and wants to explore after using the tool. He closes by asking readers what made them change, relax or add a rule.
+- A 2025 study by Bastani and colleagues, run in a Turkish high school in 2023, found that students using a basic GPT-4 assistant did better while practicing with it and worse than the control group once it was removed. A version with safeguards such as hints and teacher-provided information did not show the same significant decline. The author notes it measured short-term outcomes in one setting and takes from it a reason to look at what happens after the assistant is closed.
+- He would judge her learning by whether she can explain the idea in her own words, try a similar problem, and say which decisions were hers, rather than by how good the finished document is.
+- Introduction to AI has stages: watching a parent demonstrate a tool, exploring it together, and having independent access. UNESCO's 2023 guidance suggests thirteen as the minimum age for independent conversations with generative AI. He treats that as a policy recommendation to weigh alongside each service's rules, since a birthday does not show readiness.
+- Readiness also depends on what she wants to do, whether she knows answers can be wrong, whether she knows when to ask a person, and whether she understands what information, including about other people, she should not share.
+- "Think critically" is too vague for a child. He suggests a concrete sequence: pick a specific claim, find where it came from, open the source and see if it supports the claim, and look for independent confirmation when it matters. A second chatbot may help find a source, but two agreeing answers do not settle the question for him.
+- One parent in a r/Parenting thread checked AI answers about a film the child knew well, and the mixed-up actors and wrong character details gave them something concrete to examine. Starting from a familiar subject comes first, and checking an unfamiliar subject is the harder next step.
+- A school study of lateral reading found that teaching students to leave an unfamiliar site and investigate it elsewhere improved their judgment of digital content. It concerned online information in general, not chatbots specifically.
+- He wants to apply the checking habit to answers he finds reassuring or agrees with too, because investigating only what he dislikes would teach his daughter to defend a position.
+- A parent in a r/daddit thread described a child who began using AI at school and then used it more often. The family started reviewing questions and answers at home, which brought up factual errors and creative uses. He takes from this the value of talking through the process: what she tried to do, which suggestion helped, what she changed, and what she would do differently.
+- For tasks meant to build a skill, he would like to try a rhythm of a first attempt, some help, and a second attempt with the assistant closed, adjusted to the task and to her.
+- Help can also make an activity possible, for example through simpler explanations, vocabulary support, or a hint at the right moment, and he wants to notice those benefits.
+- For creative work, he wants room for her own odd plot, uncertain sentences, and surprising ending, and would explore AI that helps develop an idea while her decisions stay visible.
+- Books matter because a summary tells what happens, while reading gives time with the language, the characters, and one's own reactions, including disagreeing with an author, rereading, and abandoning a book.
+- Some parents in another r/daddit thread prioritize hiking, gardening, fishing, and other screen-free activities. He wants technology to fit into a life with room for experiences that have their own pace, like planting a seed and waiting.
+- His own example is the most uncomfortable part: for her to check claims, admit uncertainty, and change her mind when evidence changes, she needs to see him doing so, including saying "I don't know."
+- One parent described a child challenging their reliance on an AI search summary and insisting on a more authoritative source. He would be glad if his daughter did that to him and hopes to remember to be glad in the moment.
+- The question he plans to keep asking is what she understands, chooses, and wants to explore after using the tool. He closes by asking readers what made them change, relax, or add a rule.
+
+## Related notes
+
+- [AI and cognitive offloading: sharing the thinking process with machines](/notes/ai-and-cognitive-offloading-sharing-thinking-process/)
+- [Anthropic's co-founder wants an AI teddy bear for his kid](/notes/anthropics-co-founder-wants-an-ai-teddy-bear/)
+- [Criança não precisa de celular até os dez anos, dizem especialistas](/notes/crianca-nao-precisa-de-celular-ate-os-dez-anos/)
+- [How to Unlock Critical Thinking?](/notes/how-to-unlock-critical-thinking/)
+- [Learning is optimized when we fail 15% of the time](/notes/learning-is-optimized-when-we-fail-15-percent-of-the-time/)

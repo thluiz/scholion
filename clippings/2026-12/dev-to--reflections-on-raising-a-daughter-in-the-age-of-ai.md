@@ -1,6 +1,6 @@
 ---
 url: "https://dev.to/p0rt/i-use-ai-what-should-i-teach-my-daughter-3efp?ajs_uid=019f669e-785b-f58e-67e5-ad0d1c919caa&utm_campaign=DEV+Newsletter+Nov.+3&utm_content=DEV+Newsletter+Nov.+3&utm_medium=Email&utm_source=Customer.io"
-captured_at: "2026-12-21T18:15:53+00:00"
+captured_at: "2026-12-21T19:12:43+00:00"
 title: "My reflections on raising a daughter in the age of AI"
 domain: "dev-to"
 ---
