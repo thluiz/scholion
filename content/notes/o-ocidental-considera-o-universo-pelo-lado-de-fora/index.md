@@ -14,3 +14,5 @@ sources:
 ---
 
 Passagem do livro O espírito da filosofia oriental, de Huberto Rohden, publicado pela Martin Claret. No trecho, o autor contrapõe o modo ocidental e o modo oriental de conceber a Realidade.
+
+![Foto de página de O espírito da filosofia oriental, de Huberto Rohden, com os três parágrafos citados.](o-ocidental-considera-o-universo-pelo-lado-de-fora.jpg)
