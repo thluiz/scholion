@@ -5,7 +5,6 @@ category: quote
 summary: 'Trecho de Huberto Rohden no livro O espírito da filosofia oriental (Martin Claret), em que o autor distingue a erudição científica da sabedoria filosófica.'
 tags: ["huberto-rohden", "filosofia", "ciencia", "sabedoria"]
 has_commentary: false
-draft: true
 sources:
   - title: "O espírito da filosofia oriental"
     author: "Huberto Rohden"
@@ -18,3 +17,5 @@ sources:
 ---
 
 Passagem de Huberto Rohden em O espírito da filosofia oriental, publicado pela Martin Claret. No trecho, Rohden contrapõe a ciência, que dá erudição, à filosofia, à qual atribui a finalidade de tornar o homem sábio, bom e feliz.
+
+![Foto de página de O espírito da filosofia oriental, de Huberto Rohden, com o trecho citado sublinhado em caneta azul.](a-ciencia-torna-o-homem-erudito-a-filosofia-sabio.jpg)
