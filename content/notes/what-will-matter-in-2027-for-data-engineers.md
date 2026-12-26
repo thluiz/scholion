@@ -4,6 +4,7 @@ date: '2026-11-30T16:44:25+00:00'
 category: webclip
 summary: 'Author reflects on 2026 data work and argues that in 2027 data teams will focus less on writing code and more on modeling the business, capturing tacit knowledge, and proving analyses business leaders can trust.'
 tags: ["data-engineering", "data-modeling", "ai-tools", "data-teams"]
+aliases: ["/notes/what-will-matter-2027-data-engineers/"]
 has_commentary: false
 generated_by: "openai/gpt-5.1"
 sources:
