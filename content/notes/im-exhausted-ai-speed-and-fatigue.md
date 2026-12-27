@@ -32,3 +32,7 @@ He describes how AI has added to the isolation of remote work, replacing hours o
 - He first blames AI, then concludes the cause is people: our hunger and our readiness to accept everything at once and rush toward it.
 - Other creatures are not in a hurry and only live, while humans have many concerns, and AI keeps producing new ones as it soothes old ones.
 - The post closes by asking readers how they are doing.
+
+## Related notes
+
+- [Yorgum. (Turkish original)](/notes/yorgum-yapay-zeka-hiz-ve-yorgunluk/)

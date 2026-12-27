@@ -2,8 +2,6 @@
 title: "Yorgum."
 date: '2026-12-27T21:04:43+00:00'
 category: webclip
-draft: true
-audit_verdict: "red"
 summary: 'Yazar, 15 yıllık yazılımcı olarak yapay zekanın getirdiği hızın günlük hayatı ve işi doğallıktan uzaklaştırdığını, asıl sorunun insanın açlığı olduğunu ve çok yorulduğunu anlatıyor.'
 tags: ["yapay-zeka", "yorgunluk", "yazilim", "hayat"]
 has_commentary: false
@@ -21,7 +19,7 @@ Yazar, kafasının karışık ve yoğun olduğu bir haftada, planlamadan, geliş
 
 Yazara göre bu durum yorucu, çünkü doğal değil. Uzaktan çalışmanın yalnızlığına yapay zeka da eklenmiş. Hızın yarattığı dopamin insanları daha çok çalıştırıyor, yazar da dinlenemiyor ve her an uygulama fikri düşünüyor. Dışarıdan verimli görünse de yorgunluğunu tatmin getiren bir yorgunluk olarak değil, bitkinlik olarak tarif ediyor. Sebebin yapay zeka olmadığını, insanın açlığı ve her şeye sürü halinde saldırması olduğunu düşünüyor.
 
-## Fichamento
+## Okuma notları
 
 - Yazar bu hafta kafasının karışık ve yoğun olduğunu, bu yüzden planlı bir yazı yerine gelişine yazdığını belirtiyor.
 - 15 yıldır yazılımcı olarak çalışıyor ve bazı alışkanlıklarını değiştirmesi gerektiğini söylüyor; iş yapma şekli hızla ve körlemesine değişiyor, ortada kural ya da düzen yok.
@@ -34,3 +32,7 @@ Yazara göre bu durum yorucu, çünkü doğal değil. Uzaktan çalışmanın yal
 - Dışarıdan verimli görünüyor ve projeleri, fikirleri, ürünleri var; ama yorgunluğu hak edilmiş, tatmin edici bir yorgunluk gibi gelmiyor, bitkinlik gibi geliyor.
 - Sebebi önce yapay zekaya yüklediğini, ama aslında sebebin insan olduğunu düşünüyor: insanın açlığı ve her şeyi hemen kabul edip sürü halinde ona saldırması.
 - İnsan dışında hiçbir canlının acelesi yok ve yaşamaktan başka derdi yok; yapay zeka insanın dertlerini dindirmeye çalışırken yeni dertler üretiyor.
+
+## İlgili notlar
+
+- [I'm Exhausted. (İngilizce sürüm)](/notes/im-exhausted-ai-speed-and-fatigue/)
